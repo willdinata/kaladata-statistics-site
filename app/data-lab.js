@@ -5,30 +5,41 @@ const NUSASTAT_LAB = {
   
   pdbKilat: [
     { label: "Jan 24", value: 100.0 },
-    { label: "Feb 24", value: 100.4 },
-    { label: "Mar 24", value: 101.2 },
-    { label: "Apr 24", value: 101.8 },
-    { label: "Mei 24", value: 102.5 },
-    { label: "Jun 24", value: 103.1 },
-    { label: "Jul 24", value: 104.0 },
-    { label: "Agu 24", value: 104.8 },
-    { label: "Sep 24", value: 105.3 },
-    { label: "Okt 24", value: 106.1 },
-    { label: "Nov 24", value: 107.0 },
-    { label: "Des 24", value: 108.2 },
-    { label: "Jan 25", value: 108.8 },
-    { label: "Feb 25", value: 109.5 },
-    { label: "Mar 25", value: 110.2 },
-    { label: "Apr 25", value: 111.0 },
-    { label: "Mei 25", value: 111.8 },
-    { label: "Jun 25", value: 112.6 },
-    { label: "Jul 25", value: 113.5 },
-    { label: "Agu 25", value: 114.4 },
-    { label: "Sep 25", value: 115.3 },
-    { label: "Okt 25", value: 116.2 },
-    { label: "Nov 25", value: 117.1 },
-    { label: "Des 25", value: 118.0 }
+    { label: "Feb 24", value: 100.3 },
+    { label: "Mar 24", value: 100.9 },
+    { label: "Apr 24", value: 101.3 },
+    { label: "Mei 24", value: 101.8 },
+    { label: "Jun 24", value: 102.2 },
+    { label: "Jul 24", value: 102.7 },
+    { label: "Agu 24", value: 103.1 },
+    { label: "Sep 24", value: 103.5 },
+    { label: "Okt 24", value: 103.9 },
+    { label: "Nov 24", value: 104.4 },
+    { label: "Des 24", value: 105.0 },
+    { label: "Jan 25", value: 105.1 },
+    { label: "Feb 25", value: 105.4 },
+    { label: "Mar 25", value: 105.9 },
+    { label: "Apr 25", value: 106.3 },
+    { label: "Mei 25", value: 106.9 },
+    { label: "Jun 25", value: 107.4 },
+    { label: "Jul 25", value: 107.9 },
+    { label: "Agu 25", value: 108.4 },
+    { label: "Sep 25", value: 108.8 },
+    { label: "Okt 25", value: 109.3 },
+    { label: "Nov 25", value: 109.8 },
+    { label: "Des 25", value: 110.4 }
   ],
+
+  pdbResmiTriwulanan: {
+    sumber: "BPS",
+    satuan: "% yoy",
+    data: [
+      { label: "Mar 25", nilai: 4.87 },
+      { label: "Jun 25", nilai: 5.12 },
+      { label: "Sep 25", nilai: 5.04 },
+      { label: "Des 25", nilai: 5.39 }
+    ]
+  },
 
   inflasiScanner: Array.from({ length: 30 }, (_, i) => {
     const hari = i + 1;

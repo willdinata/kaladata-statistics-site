@@ -51,23 +51,59 @@ document.addEventListener('DOMContentLoaded', () => {
     `).join('');
   }
 
-  // 2. Poverty trend line chart
+  // 2. Poverty trend line chart & table
   const grafikKemiskinan = document.getElementById('grafikKemiskinan');
+  const tabelKemiskinan = document.getElementById('tabelKemiskinan');
   if (grafikKemiskinan) {
     const series = NUSASTAT_DATA.kemiskinan.data.map(d => ({
       label: d.periode,
       value: d.nilai
     }));
     grafikKemiskinan.innerHTML = NUSASTAT_CHARTS.lineChart(series, { width: 800, height: 300 });
+
+    if (tabelKemiskinan) {
+      const rows = NUSASTAT_DATA.kemiskinan.data.map(d => `<tr><td>${d.periode}</td><td>${NUSASTAT_CHARTS.fmtID(d.nilai, 2)}</td></tr>`).join('');
+      tabelKemiskinan.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Periode</th>
+              <th>Tingkat Kemiskinan (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+          </tbody>
+        </table>
+      `;
+    }
   }
 
-  // 3. IPM bar chart
+  // 3. IPM bar chart & table
   const grafikIpm = document.getElementById('grafikIpm');
+  const tabelIpm = document.getElementById('tabelIpm');
   if (grafikIpm) {
     const series = NUSASTAT_DATA.ipm.data.map(d => ({
       label: String(d.tahun),
       value: d.nilai
     }));
     grafikIpm.innerHTML = NUSASTAT_CHARTS.barChart(series, { width: 800, height: 300 });
+
+    if (tabelIpm) {
+      const rows = NUSASTAT_DATA.ipm.data.map(d => `<tr><td>${d.tahun}</td><td>${NUSASTAT_CHARTS.fmtID(d.nilai, 2)}</td></tr>`).join('');
+      tabelIpm.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Tahun</th>
+              <th>IPM (poin)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+          </tbody>
+        </table>
+      `;
+    }
   }
 });

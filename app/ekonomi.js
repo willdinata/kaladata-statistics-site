@@ -73,6 +73,24 @@ document.addEventListener('DOMContentLoaded', () => {
     grafikContainer.innerHTML = NUSASTAT_CHARTS.lineChart(ds.series, { width: 800, height: 320 });
     if (statReadout) statReadout.textContent = ds.getReadout();
     if (descParagraph) descParagraph.textContent = ds.desc;
+
+    const tabelEkonomi = document.getElementById('tabelEkonomi');
+    if (tabelEkonomi) {
+      let rowsHTML = ds.series.map(d => `<tr><td>${d.label}</td><td>${NUSASTAT_CHARTS.fmtID(d.value, 2)}</td></tr>`).join('');
+      tabelEkonomi.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Tahun</th>
+              <th>${ds.title}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHTML}
+          </tbody>
+        </table>
+      `;
+    }
   }
 
   toggleButtons.forEach(btn => {

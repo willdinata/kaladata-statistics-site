@@ -51,40 +51,155 @@ document.addEventListener('DOMContentLoaded', () => {
     chartTigaTotal.innerHTML = NUSASTAT_CHARTS.barChart(chartData, { width: 800, height: 300 });
   }
 
-  // 3. Province Explorer (<select id="pilihProvinsi">)
+  // 3. Province Explorer (<select id="pilihProvinsi">, <input id="cariProvinsi">, etc.)
   const selectProv = document.getElementById('pilihProvinsi');
+  const cariProv = document.getElementById('cariProvinsi');
   const detailPanel = document.getElementById('detailProvinsi');
   const chartProvinsi = document.getElementById('chartProvinsi');
+  const tabelProvinsi = document.getElementById('tabelProvinsi');
 
   const provs = NUSASTAT_PROVINSI.data;
-  const national2020 = NUSASTAT_DATA.penduduk.sensus2020.nilai;
+  const national2020 = NUSASTAT_PROVINSI.totalNasional || NUSASTAT_DATA.penduduk.sensus2020.nilai;
+  const wilayahList = [
+    "Sumatera",
+    "Jawa",
+    "Bali dan Nusa Tenggara",
+    "Kalimantan",
+    "Sulawesi",
+    "Maluku dan Papua"
+  ];
 
-  if (selectProv && detailPanel) {
-    selectProv.innerHTML = provs.map((p, idx) => `<option value="${idx}">${p.nama}</option>`).join('');
+  const sortedAll = [...provs].sort((a, b) => b.jiwa - a.jiwa);
 
-    function updateDetail(idx) {
-      const p = provs[idx];
-      const share = (p.populasi / national2020) * 100;
-      const sorted = [...provs].sort((a, b) => b.populasi - a.populasi);
-      const rank = sorted.findIndex(item => item.nama === p.nama) + 1;
+  function getProvinceData(nama) {
+    return provs.find(p => p.nama === nama);
+  }
 
+  function updateDetail(nama) {
+    const p = getProvinceData(nama);
+    if (!p) {
+      if (detailPanel) {
+        detailPanel.innerHTML = `<p>Tidak ada provinsi yang cocok dengan pencarian.</p>`;
+      }
+      return;
+    }
+    const share = (p.jiwa / national2020) * 100;
+    const rank = sortedAll.findIndex(item => item.nama === p.nama) + 1;
+
+    if (detailPanel) {
       detailPanel.innerHTML = `
         <h3>Rincian Provinsi: ${p.nama}</h3>
-        <p><strong>Populasi Sensus 2020:</strong> ${NUSASTAT_CHARTS.fmtID(p.populasi, 2)} juta jiwa</p>
-        <p><strong>Pangsa dari Total Nasional (270,20 juta):</strong> ${NUSASTAT_CHARTS.fmtID(share, 2)}%</p>
-        <p><strong>Peringkat di 6 Provinsi Terbesar:</strong> Peringkat ke-${rank} dari 6</p>
-        <div class="chip">${p.sumber} · ${p.tahun}</div>
+        <p><strong>Wilayah:</strong> ${p.wilayah}</p>
+        <p><strong>Populasi Sensus 2020:</strong> ${NUSASTAT_CHARTS.fmtID(p.jiwa, 0)} jiwa (±${NUSASTAT_CHARTS.fmtID(p.jiwa / 1000000, 2)} juta)</p>
+        <p><strong>Pangsa Nasional:</strong> ${NUSASTAT_CHARTS.fmtID(share, 2)}% (dihitung dari data SP2020)</p>
+        <p><strong>Peringkat Nasional:</strong> ke-${rank} dari 34 provinsi</p>
+        <div class="chip">${NUSASTAT_PROVINSI.sumber} · SP${NUSASTAT_PROVINSI.tahun}</div>
       `;
     }
+  }
 
-    updateDetail(0);
+  function buildSelect(filteredProvs) {
+    if (!selectProv) return;
+    const currentVal = selectProv.value;
+
+    if (filteredProvs) {
+      const sortedFiltered = [...filteredProvs].sort((a, b) => b.jiwa - a.jiwa);
+      selectProv.innerHTML = sortedFiltered.map(p => `<option value="${p.nama}">${p.nama}</option>`).join('');
+    } else {
+      let html = '';
+      wilayahList.forEach(w => {
+        const groupProvs = provs.filter(p => p.wilayah === w).sort((a, b) => b.jiwa - a.jiwa);
+        if (groupProvs.length > 0) {
+          html += `<optgroup label="${w}">`;
+          groupProvs.forEach(p => {
+            html += `<option value="${p.nama}">${p.nama}</option>`;
+          });
+          html += `</optgroup>`;
+        }
+      });
+      selectProv.innerHTML = html;
+    }
+
+    const options = Array.from(selectProv.options);
+    const exists = options.some(opt => opt.value === currentVal);
+    if (exists && currentVal) {
+      selectProv.value = currentVal;
+    } else if (options.length > 0) {
+      selectProv.selectedIndex = 0;
+    }
+  }
+
+  if (selectProv && detailPanel) {
+    buildSelect(null);
+    if (Array.from(selectProv.options).some(opt => opt.value === "Jawa Barat")) {
+      selectProv.value = "Jawa Barat";
+    }
+    updateDetail(selectProv.value);
+
     selectProv.addEventListener('change', (e) => {
-      updateDetail(parseInt(e.target.value, 10));
+      updateDetail(e.target.value);
     });
+
+    if (cariProv) {
+      cariProv.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        if (query === "") {
+          buildSelect(null);
+        } else {
+          const matches = provs.filter(p => p.nama.toLowerCase().includes(query));
+          if (matches.length === 0) {
+            detailPanel.innerHTML = `<p>Tidak ada provinsi yang cocok dengan pencarian.</p>`;
+            selectProv.innerHTML = "";
+            return;
+          }
+          buildSelect(matches);
+        }
+        updateDetail(selectProv.value);
+      });
+    }
   }
 
   if (chartProvinsi) {
-    const hbarData = provs.map(d => ({ label: d.nama, value: d.populasi }));
-    chartProvinsi.innerHTML = NUSASTAT_CHARTS.hbarChart(hbarData, { width: 800, height: 280 });
+    const top10 = sortedAll.slice(0, 10);
+    const hbarData = top10.map(d => ({ label: d.nama, value: d.jiwa / 1000000 }));
+    chartProvinsi.innerHTML = NUSASTAT_CHARTS.hbarChart(hbarData, { width: 800, height: 360 });
+  }
+
+  if (tabelProvinsi) {
+    const rows = sortedAll.map((p, idx) => {
+      const rank = idx + 1;
+      const share = (p.jiwa / national2020) * 100;
+      return `
+        <tr>
+          <td>${rank}</td>
+          <td>${p.nama}</td>
+          <td>${p.wilayah}</td>
+          <td>${NUSASTAT_CHARTS.fmtID(p.jiwa, 0)}</td>
+          <td>${NUSASTAT_CHARTS.fmtID(share, 2)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    tabelProvinsi.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Provinsi</th>
+              <th>Wilayah</th>
+              <th>Penduduk (jiwa)</th>
+              <th>Pangsa (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.75rem;">
+        Pangsa dihitung dari total nasional SP2020 (270.203.917 jiwa). Papua dan Papua Barat memakai batas wilayah tahun 2020; empat provinsi baru hasil pemekaran tahun 2022 (Papua Selatan, Papua Tengah, Papua Pegunungan, Papua Barat Daya) belum tercakup dalam SP2020.
+      </p>
+    `;
   }
 });

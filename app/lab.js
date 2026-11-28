@@ -8,7 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const provs = NUSASTAT_PROVINSI.data;
 
   if (labPilihProvinsi && labDetailProvinsi) {
-    labPilihProvinsi.innerHTML = provs.map((p, idx) => `<option value="${p.nama}">${p.nama}</option>`).join('');
+    const kerentananKeys = Object.keys(NUSASTAT_LAB.kerentanan);
+    labPilihProvinsi.innerHTML = kerentananKeys.map(nama => `<option value="${nama}">${nama}</option>`).join('');
 
     function updateLabProvinsi(namaProv) {
       const p = provs.find(item => item.nama === namaProv);
@@ -25,14 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       labDetailProvinsi.innerHTML = `
         <h3>Wilayah: ${p.nama}</h3>
-        <p><strong>Populasi Sensus 2020:</strong> ${NUSASTAT_CHARTS.fmtID(p.populasi, 2)} juta jiwa <span class="chip">${p.sumber} · ${p.tahun}</span></p>
+        <p><strong>Populasi Sensus 2020:</strong> ${NUSASTAT_CHARTS.fmtID(p.jiwa / 1000000, 2)} juta jiwa <span class="chip">${NUSASTAT_PROVINSI.sumber} · SP${NUSASTAT_PROVINSI.tahun}</span></p>
         <p><strong>Indeks kerentanan — estimasi eksperimental (model):</strong> ${NUSASTAT_CHARTS.fmtID(indeks, 1)} / 100</p>
         ${barVisual}
         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;"><em>${kerentananData.catatan}</em></p>
       `;
     }
 
-    updateLabProvinsi(provs[0].nama);
+    updateLabProvinsi(kerentananKeys[0]);
     labPilihProvinsi.addEventListener('change', (e) => {
       updateLabProvinsi(e.target.value);
     });
@@ -41,43 +42,72 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Modul 2: PDB Kilat dari Cahaya Malam ---
   const grafikKilat = document.getElementById('grafikKilat');
   const toggleResmi = document.getElementById('toggleResmi');
-  let showResmiMarkers = false;
+  const kilatReadout = document.getElementById('kilatReadout');
+  let showResmi = true;
 
   function renderKilat() {
     if (!grafikKilat) return;
-    const series = NUSASTAT_LAB.pdbKilat;
-    let svg = NUSASTAT_CHARTS.lineChart(series, { width: 800, height: 300 });
-    
-    if (showResmiMarkers) {
-      // Add text overlay or note that official PDB annual growth is available
-      svg = svg.replace('</svg>', `
-        <g>
-          <rect x="500" y="35" width="265" height="50" rx="4" fill="#1e3a8a" opacity="0.9" />
-          <text x="515" y="55" fill="#ffffff" font-size="11" font-weight="600">PDB Resmi Tahunan (BPS):</text>
-          <text x="515" y="72" fill="#93c5fd" font-size="10">2022: 5,31% | 2023: 5,05% | 2024: 5,03%</text>
-        </g>
-      </svg>`);
+    const allKilat = NUSASTAT_LAB.pdbKilat;
+    // Compute year-on-year growth for the last 12 months (Jan 25..Des 25): yoy[i] = (idx[i+12]/idx[i] - 1) * 100 for i in 0..11
+    const labels = [];
+    const yoyValues = [];
+    for (let i = 0; i < 12; i++) {
+      labels.push(allKilat[i + 12].label);
+      const val = (allKilat[i + 12].value / allKilat[i].value - 1) * 100;
+      yoyValues.push(Number(val.toFixed(2)));
     }
+
+    const resmiData = NUSASTAT_LAB.pdbResmiTriwulanan.data;
+    const resmiAligned = labels.map(lbl => {
+      const found = resmiData.find(d => d.label === lbl);
+      return found ? found.nilai : null;
+    });
+
+    const bLabel = showResmi ? "PDB Resmi Triwulanan (BPS)" : undefined;
+    const bVals = showResmi ? resmiAligned : labels.map(() => null);
+
+    const w = Math.max(340, Math.min(800, (grafikKilat.clientWidth || 800)));
+    const h = Math.round(w * 0.42);
+
+    const svg = NUSASTAT_CHARTS.dualLineChart(labels, yoyValues, bVals, {
+      width: w,
+      height: h,
+      yMin: 4.5,
+      yMax: 5.6,
+      aLabel: "PDB Kilat (estimasi eksperimental)",
+      bLabel: bLabel,
+      axisNote: w < 500 ? "Sumbu-Y terpotong: 4,5–5,6%" : "Sumbu-Y terpotong: 4,5–5,6% (tidak mulai dari nol)",
+      labelEvery: w < 500 ? 3 : 1
+    });
+
     grafikKilat.innerHTML = svg;
+
+    if (kilatReadout) {
+      const lastYoy = yoyValues[yoyValues.length - 1];
+      kilatReadout.textContent = `PDB Kilat Des 25: ${NUSASTAT_CHARTS.fmtID(lastYoy, 2)}% yoy (estimasi eksperimental) · PDB Resmi Tw IV 2025: 5,39% yoy (BPS)`;
+    }
   }
 
   renderKilat();
   if (toggleResmi) {
+    toggleResmi.classList.add('aktif');
+    toggleResmi.textContent = "Sembunyikan Garis PDB Resmi (BPS)";
     toggleResmi.addEventListener('click', () => {
-      showResmiMarkers = !showResmiMarkers;
-      toggleResmi.classList.toggle('aktif', showResmiMarkers);
-      toggleResmi.textContent = showResmiMarkers ? "Sembunyikan Marker PDB Resmi Tahunan" : "Tampilkan Marker PDB Resmi Tahunan";
+      showResmi = !showResmi;
+      toggleResmi.classList.toggle('aktif', showResmi);
+      toggleResmi.textContent = showResmi ? "Sembunyikan Garis PDB Resmi (BPS)" : "Tampilkan Garis PDB Resmi (BPS)";
       renderKilat();
     });
   }
+  window.addEventListener('resize', () => { renderKilat(); });
 
   // --- Modul 3: Indeks Mobilitas & Wisata ---
   const labPilihAsal = document.getElementById('labPilihAsal');
   const grafikMobilitas = document.getElementById('grafikMobilitas');
-  const provNames = provs.map(p => p.nama);
+  const mobilitasKeys = Object.keys(NUSASTAT_LAB.mobilitas);
 
   if (labPilihAsal && grafikMobilitas) {
-    labPilihAsal.innerHTML = provNames.map(nama => `<option value="${nama}">${nama}</option>`).join('');
+    labPilihAsal.innerHTML = mobilitasKeys.map(nama => `<option value="${nama}">${nama}</option>`).join('');
 
     function updateMobilitas(asal) {
       const flows = NUSASTAT_LAB.mobilitas[asal] || [];
@@ -85,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
       grafikMobilitas.innerHTML = NUSASTAT_CHARTS.hbarChart(chartData, { width: 800, height: 260 });
     }
 
-    updateMobilitas(provNames[0]);
+    updateMobilitas(mobilitasKeys[0]);
     labPilihAsal.addEventListener('change', (e) => {
       updateMobilitas(e.target.value);
     });
@@ -102,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
       label: "Hari " + d.hari,
       value: d[currentKomoditas]
     }));
-    grafikScanner.innerHTML = NUSASTAT_CHARTS.lineChart(data, { width: 800, height: 300 });
+    grafikScanner.innerHTML = NUSASTAT_CHARTS.lineChart(data, { width: 800, height: 300, labelEvery: 5 });
   }
 
   renderScanner();
