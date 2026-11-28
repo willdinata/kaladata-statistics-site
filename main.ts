@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = __dirname;
 const outputDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 
-console.log(`[main] Building NusaStat hand-in. Output directory: ${outputDir}`);
+console.log(`[main] Building KalaData hand-in. Output directory: ${outputDir}`);
 
 // Create output directory
 mkdirSync(outputDir, { recursive: true });

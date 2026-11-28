@@ -1,17 +1,15 @@
-/* NusaStat Portal Statistik Nusantara - Style CSS (Nusantara Rebrand) */
+/* KalaData Portal Statistik Nusantara - Style CSS (Red & White Identity) */
 :root {
-  --bg-color: #F7F3EA;
+  --bg-color: #FAF8F4;
   --card-bg: #FFFFFF;
-  --text-primary: #14342E;
-  --text-secondary: #4A5D58;
-  --accent: #0B5563;
-  --accent-hover: #083F47;
-  --header-bg: #0A4750;
-  --gold: #C8891B;
-  --gold-soft: #F3DFAE;
-  --border: #E3DCC8;
-  --chart-fill: #0E7C86;
-  --chart-line-color: #0B5563;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --accent: #A6192E;
+  --accent-hover: #7F1222;
+  --header-bg: #FFFFFF;
+  --border: #E8E0D5;
+  --chart-fill: #A6192E;
+  --chart-line-color: #A6192E;
   --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
 }
@@ -34,9 +32,10 @@ body {
 
 header {
   background-color: var(--header-bg);
-  color: #ffffff;
+  color: var(--text-primary);
   padding: 1rem 2rem;
-  box-shadow: 0 2px 4px rgba(20,52,46,0.08);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 4px rgba(31,41,55,0.08);
 }
 
 .header-container {
@@ -48,23 +47,58 @@ header {
   flex-wrap: wrap;
 }
 
-.logo h1 {
+.logo-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo-name {
   font-family: var(--font-display);
   font-size: 1.7rem;
   font-weight: 700;
   letter-spacing: 0.01em;
+  color: #1F2937;
 }
 
-.logo h1 .stat {
-  color: var(--gold-soft);
+.logo-name .data {
+  color: #A6192E;
 }
 
-.logo p {
-  font-size: 1.05rem;
+.logo-tag {
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: var(--gold-soft);
-  opacity: 1;
+  color: #4B5563;
+}
+
+.footer-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+}
+
+.footer-lockup .logo-name {
+  color: #FFFFFF;
+  font-size: 1.35rem;
+}
+
+.footer-lockup .logo-name .data {
+  color: #F3B7BE;
 }
 
 nav ul {
@@ -75,7 +109,7 @@ nav ul {
 }
 
 nav a {
-  color: #D9EDEA;
+  color: #374151;
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
@@ -85,15 +119,15 @@ nav a {
 }
 
 nav a:hover, nav a[aria-current="page"] {
-  color: #FFFFFF;
-  background-color: rgba(255, 255, 255, 0.14);
+  color: #7F1222;
+  background-color: #FBEAEA;
 }
 
 .nav-toggle {
   display: none;
   background: none;
   border: none;
-  color: #ffffff;
+  color: #1F2937;
   font-size: 1.5rem;
   cursor: pointer;
 }
@@ -139,7 +173,7 @@ p {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(20,52,46,0.08);
+  box-shadow: 0 1px 3px rgba(31,41,55,0.08);
 }
 
 .card h3 {
@@ -168,11 +202,11 @@ p {
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 1px 3px rgba(20,52,46,0.08);
+  box-shadow: 0 1px 3px rgba(31,41,55,0.08);
 }
 
 .chart-bar {
-  fill: #0E7C86;
+  fill: #A6192E;
   transition: fill 0.2s;
 }
 
@@ -185,7 +219,7 @@ p {
 }
 
 .chart-point {
-  fill: #B45309;
+  fill: #7F1222;
 }
 
 table {
@@ -205,7 +239,7 @@ th, td {
 }
 
 th {
-  background-color: #EFE9D8;
+  background-color: #FAEDED;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -219,15 +253,15 @@ tr:last-child td {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  background-color: #F1E5C8;
-  color: #6B4E00;
-  border: 1px solid #E0CFA0;
+  background-color: #FBEAEA;
+  color: #7F1222;
+  border: 1px solid #EFC3C9;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   margin-top: 0.5rem;
 }
 
-/* Link Cards (Jelajahi NusaStat) */
+/* Link Cards (Jelajahi KalaData) */
 .link-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -250,8 +284,8 @@ tr:last-child td {
 
 .link-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(20,52,46,0.08);
-  border-color: var(--gold);
+  box-shadow: 0 4px 6px rgba(31,41,55,0.08);
+  border-color: var(--accent);
 }
 
 .link-card h4 {
@@ -268,12 +302,12 @@ tr:last-child td {
 
 /* Teaser Band */
 .teaser-band {
-  background: linear-gradient(135deg, #0A4750 0%, #0E6B74 100%);
+  background: linear-gradient(135deg, #7F1222 0%, #A6192E 100%);
   color: #ffffff;
   border-radius: 8px;
   padding: 2rem;
   margin-bottom: 2rem;
-  box-shadow: 0 4px 6px rgba(20,52,46,0.1);
+  box-shadow: 0 4px 6px rgba(31,41,55,0.1);
 }
 
 .teaser-band h3 {
@@ -283,7 +317,7 @@ tr:last-child td {
 }
 
 .teaser-band p {
-  color: #D9EDEA;
+  color: #F6D9DC;
   margin-bottom: 1.25rem;
 }
 
@@ -296,8 +330,8 @@ tr:last-child td {
 
 .lab-badge {
   background-color: rgba(255, 255, 255, 0.10);
-  border: 1px solid var(--gold);
-  color: #F7E7BD;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #FDECEC;
   font-size: 0.8rem;
   padding: 0.3rem 0.75rem;
   border-radius: 20px;
@@ -316,7 +350,7 @@ tr:last-child td {
 }
 
 .btn-primary:hover {
-  background-color: #F1E5C8;
+  background-color: #FBEAEA;
 }
 
 /* Toggle Button Group */
@@ -355,7 +389,7 @@ tr:last-child td {
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 1px 3px rgba(20,52,46,0.08);
+  box-shadow: 0 1px 3px rgba(31,41,55,0.08);
 }
 
 /* Motif Strip */
@@ -371,8 +405,8 @@ tr:last-child td {
 }
 
 footer {
-  background-color: #07332F;
-  color: #B9D6D0;
+  background-color: #7F1222;
+  color: #F3D9DC;
   text-align: center;
   padding: 1.5rem;
   font-size: 0.9rem;
@@ -380,7 +414,7 @@ footer {
 }
 
 footer p {
-  color: #B9D6D0;
+  color: #F3D9DC;
   margin-bottom: 0.5rem;
 }
 

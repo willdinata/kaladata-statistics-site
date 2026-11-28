@@ -1,6 +1,6 @@
 // Konvensi: Skrip klasik, berbagi objek global NUSASTAT_LAB untuk data statistik eksperimental / model.
 const NUSASTAT_LAB = {
-  sumberModel: "Estimasi Eksperimental NusaStat Lab (Model AI & Satelit)",
+  sumberModel: "Estimasi Eksperimental KalaData Lab (Model AI & Satelit)",
   catatan: "Seluruh data dalam lab ini merupakan hasil pemodelan eksperimental (nowcasting, small area estimation, mobile positioning, dan scanner data), bukan publikasi resmi BPS.",
   
   pdbKilat: [

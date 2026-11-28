@@ -24,7 +24,7 @@ function barChart(data, opts = {}) {
 
   const barWidth = Math.max(10, chartW / data.length - 12);
 
-  let svg = `<svg viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="kaladata-svg-chart" width="100%" height="100%">`;
   
   // Grid lines & Y-axis labels
   const steps = 4;
@@ -83,7 +83,7 @@ function lineChart(series, opts = {}) {
   }
   const range = maxVal - minVal || 1;
 
-  let svg = `<svg viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="kaladata-svg-chart" width="100%" height="100%">`;
 
   if (opts.axisNote) {
     svg += `<text x="${padding.left}" y="18" class="chart-axis-note" font-size="11" fill="currentColor">${opts.axisNote}</text>`;
@@ -137,7 +137,7 @@ function dualLineChart(labels, aValues, bValues, opts = {}) {
   const maxVal = opts.yMax;
   const range = maxVal - minVal || 1;
 
-  let svg = `<svg viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="kaladata-svg-chart" width="100%" height="100%">`;
 
   if (opts.axisNote) {
     svg += `<text x="${padding.left}" y="18" class="chart-axis-note" font-size="11" fill="currentColor">${opts.axisNote}</text>`;
@@ -171,19 +171,19 @@ function dualLineChart(labels, aValues, bValues, opts = {}) {
     }
   });
 
-  // Draw Series B (dashed, #0B5563, stroke-width 3, dasharray 7,5)
+  // Draw Series B (dashed, #1F2937, stroke-width 3, dasharray 7,5)
   if (validB.length > 0) {
     const polyB = validB.map(p => `${p.x},${p.y}`).join(' ');
-    svg += `<polyline fill="none" stroke="#0B5563" stroke-width="3" stroke-dasharray="7,5" points="${polyB}" />`;
+    svg += `<polyline fill="none" stroke="#1F2937" stroke-width="3" stroke-dasharray="7,5" points="${polyB}" />`;
     validB.forEach(p => {
-      svg += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#0B5563" />`;
-      svg += `<text x="${p.x}" y="${p.y - 12}" class="chart-value-label" text-anchor="middle" font-size="10" fill="#0B5563" font-weight="600">${fmtID(p.val, 2)}</text>`;
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#1F2937" />`;
+      svg += `<text x="${p.x}" y="${p.y - 12}" class="chart-value-label" text-anchor="middle" font-size="10" fill="#1F2937" font-weight="600">${fmtID(p.val, 2)}</text>`;
     });
   }
 
-  // Draw Series A (solid, #B45309, stroke-width 3)
+  // Draw Series A (solid, #A6192E, stroke-width 3)
   const polyA = pointsA.map(p => `${p.x},${p.y}`).join(' ');
-  svg += `<polyline fill="none" stroke="#B45309" stroke-width="3" points="${polyA}" />`;
+  svg += `<polyline fill="none" stroke="#A6192E" stroke-width="3" points="${polyA}" />`;
 
   const labelEvery = opts.labelEvery || 1;
   pointsA.forEach((p, i) => {
@@ -192,9 +192,9 @@ function dualLineChart(labels, aValues, bValues, opts = {}) {
 
     if (showLabel) {
       svg += `<text x="${p.x}" y="${padding.top + chartH + 18}" class="chart-x-label" text-anchor="middle" font-size="11" fill="currentColor">${p.label}</text>`;
-      svg += `<text x="${p.x}" y="${p.y - 12}" class="chart-value-label" text-anchor="middle" font-size="10" fill="#B45309" font-weight="600">${fmtID(p.val, 2)}</text>`;
+      svg += `<text x="${p.x}" y="${p.y - 12}" class="chart-value-label" text-anchor="middle" font-size="10" fill="#A6192E" font-weight="600">${fmtID(p.val, 2)}</text>`;
     }
-    svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#B45309" />`;
+    svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#A6192E" />`;
   });
 
   // Legend placement
@@ -202,12 +202,12 @@ function dualLineChart(labels, aValues, bValues, opts = {}) {
     if (narrow) {
       svg += `
         <g transform="translate(${padding.left}, ${padding.top + chartH + 26})">
-          <line x1="0" y1="8" x2="20" y2="8" stroke="#B45309" stroke-width="3" />
-          <circle cx="10" cy="8" r="3" fill="#B45309" />
+          <line x1="0" y1="8" x2="20" y2="8" stroke="#A6192E" stroke-width="3" />
+          <circle cx="10" cy="8" r="3" fill="#A6192E" />
           <text x="28" y="12" font-size="11" fill="#1f2937">${opts.aLabel}</text>
           ${opts.bLabel ? `
-          <line x1="0" y1="24" x2="20" y2="24" stroke="#0B5563" stroke-width="3" stroke-dasharray="7,5" />
-          <circle cx="10" cy="24" r="4" fill="#0B5563" />
+          <line x1="0" y1="24" x2="20" y2="24" stroke="#1F2937" stroke-width="3" stroke-dasharray="7,5" />
+          <circle cx="10" cy="24" r="4" fill="#1F2937" />
           <text x="28" y="28" font-size="11" fill="#1f2937">${opts.bLabel}</text>
           ` : ''}
         </g>
@@ -218,12 +218,12 @@ function dualLineChart(labels, aValues, bValues, opts = {}) {
       svg += `
         <g transform="translate(${legX}, ${legY})">
           <rect x="0" y="0" width="275" height="42" rx="4" fill="#ffffff" stroke="#e5e7eb" opacity="0.95" />
-          <line x1="10" y1="14" x2="30" y2="14" stroke="#B45309" stroke-width="3" />
-          <circle cx="20" cy="14" r="3" fill="#B45309" />
+          <line x1="10" y1="14" x2="30" y2="14" stroke="#A6192E" stroke-width="3" />
+          <circle cx="20" cy="14" r="3" fill="#A6192E" />
           <text x="38" y="18" font-size="11" fill="#1f2937">${opts.aLabel}</text>
           ${opts.bLabel ? `
-          <line x1="10" y1="28" x2="30" y2="28" stroke="#0B5563" stroke-width="3" stroke-dasharray="7,5" />
-          <circle cx="20" cy="28" r="4" fill="#0B5563" />
+          <line x1="10" y1="28" x2="30" y2="28" stroke="#1F2937" stroke-width="3" stroke-dasharray="7,5" />
+          <circle cx="20" cy="28" r="4" fill="#1F2937" />
           <text x="38" y="32" font-size="11" fill="#1f2937">${opts.bLabel}</text>
           ` : ''}
         </g>
@@ -248,7 +248,7 @@ function hbarChart(data, opts = {}) {
   const maxVal = Math.max(...values, 0);
   const barH = Math.max(12, chartH / data.length - 10);
 
-  let svg = `<svg viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="kaladata-svg-chart" width="100%" height="100%">`;
 
   data.forEach((d, i) => {
     const val = d.value !== undefined ? d.value : (d.nilai !== undefined ? d.nilai : d.populasi);

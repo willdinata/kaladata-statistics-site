@@ -1,4 +1,4 @@
-// NusaStat Beranda Controller
+// KalaData Beranda Controller
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof NUSASTAT_DATA === 'undefined' || typeof NUSASTAT_CHARTS === 'undefined') return;
 
