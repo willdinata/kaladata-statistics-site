@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Statistik Sosial — NusaStat</title>
+  <title>Statistik Sosial & Kesejahteraan — NusaStat</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
     <div class="header-container">
       <div class="logo">
         <h1>NusaStat</h1>
-        <p>Portal Statistik Nusantara — BPS Official Data</p>
+        <p>Portal Statistik Nusantara</p>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
       <nav>
@@ -29,70 +29,61 @@
 
   <main>
     <section>
-      <h2>Statistik Sosial & Kesejahteraan</h2>
-      <p>Data tingkat kemiskinan, pengangguran terbuka, Indeks Pembangunan Manusia (IPM), dan Rasio Gini dari Badan Pusat Statistik (BPS).</p>
+      <h2>Statistik Sosial & Kesejahteraan Indonesia</h2>
+      <p>Indikator kemiskinan, ketimpangan pengeluaran (Rasio Gini), Indeks Pembangunan Manusia (IPM), dan tingkat pengangguran berdasarkan publikasi resmi Badan Pusat Statistik (BPS).</p>
     </section>
 
-    <div class="grid-cards">
-      <div class="card">
-        <h3>Tingkat Kemiskinan Sep 2024</h3>
-        <div class="stat-value">8,57%</div>
-        <div class="stat-note">24,06 juta jiwa (BPS)</div>
+    <section>
+      <div class="grid-cards" id="kartuSosial">
+        <!-- Filled by sosial.js -->
       </div>
-      <div class="card">
-        <h3>Pengangguran Agustus 2024</h3>
-        <div class="stat-value">4,91%</div>
-        <div class="stat-note">Sumber: BPS</div>
-      </div>
-      <div class="card">
-        <h3>Indeks Pembangunan Manusia 2024</h3>
-        <div class="stat-value">74,20</div>
-        <div class="stat-note">Sumber: BPS</div>
-      </div>
-      <div class="card">
-        <h3>Rasio Gini Sep 2024</h3>
-        <div class="stat-value">0,381</div>
-        <div class="stat-note">Maret 2024: 0,379 (BPS)</div>
-      </div>
-    </div>
+    </section>
 
-    <div class="chart-container">
-      <h3>Perkembangan Tingkat Kemiskinan (%)</h3>
-      <div id="chartKemiskinanContainer"></div>
-    </div>
+    <section class="chart-container">
+      <h3>Tren Tingkat Kemiskinan Indonesia (2019–2024)</h3>
+      <p>Perkembangan persentase penduduk miskin per semester (Maret & September).</p>
+      <div id="grafikKemiskinan"></div>
+      <div class="chip">BPS · Susenas / Kemiskinan</div>
+    </section>
 
-    <div class="chart-container">
-      <h3>Tingkat Pengangguran Terbuka Agustus (%)</h3>
-      <div id="chartPengangguranContainer"></div>
-    </div>
+    <section class="chart-container">
+      <h3>Indeks Pembangunan Manusia (IPM) 2020–2024</h3>
+      <p>Perkembangan dimensi kesehatan, pendidikan, dan standar hidup layak secara nasional.</p>
+      <div id="grafikIpm"></div>
+      <div class="chip">BPS · IPM Nasional</div>
+    </section>
 
-    <div class="chart-container">
-      <h3>Indeks Pembangunan Manusia (IPM)</h3>
-      <div id="chartIpmContainer"></div>
-    </div>
+    <section class="card">
+      <h3>Penjelasan Indikator Kesejahteraan Sosial</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+        <div>
+          <h4>Garis & Tingkat Kemiskinan</h4>
+          <p>BPS mengukur kemiskinan menggunakan konsep kemampuan memenuhi kebutuhan dasar (basic needs approach). Penduduk miskin adalah yang memiliki pengeluaran per kapita per bulan di bawah Garis Kemiskinan (mencakup makanan dan non-makanan).</p>
+        </div>
+        <div>
+          <h4>Rasio Gini (Ketimpangan)</h4>
+          <p>Rasio Gini mengukur tingkat ketimpangan pengeluaran penduduk (skala 0 hingga 1). Angka 0 menunjukkan pemerataan sempurna, sedangkan 1 ketimpangan mutlak. Rasio Gini September 2024 sebesar 0,381 menunjukkan tingkat ketimpangan sedang.</p>
+        </div>
+        <div>
+          <h4>Indeks Pembangunan Manusia (IPM)</h4>
+          <p>IPM mengukur capaian pembangunan manusia berbasis tiga dimensi dasar: umur panjang dan hidup sehat (kesehatan), pengetahuan (pendidikan), serta standar hidup layak (pengeluaran per kapita disesuaikan).</p>
+        </div>
+        <div>
+          <h4>Pemanfaatan Data bagi Masyarakat</h4>
+          <p>Pembaca, peneliti, dan perumus kebijakan dapat menggunakan angka-angka ini untuk mengevaluasi efektivitas program perlindungan sosial, merencanakan intervensi pengentasan kemiskinan, serta melakukan advokasi berbasis data yang objektif.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
-    <p>Dilisensikan di bawah MIT License.</p>
+    <p>Angka headline bersumber dari publikasi Badan Pusat Statistik (BPS). NusaStat adalah portal konsep independen dan bukan situs resmi BPS; angka eksperimental selalu diberi label.</p>
+    <p>&copy; 2026 NusaStat. Dilisensikan di bawah MIT License.</p>
   </footer>
 
   <script src="data-indikator.js"></script>
   <script src="charts.js"></script>
   <script src="nav.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (typeof NUSASTAT_DATA !== 'undefined' && typeof NUSASTAT_CHARTS !== 'undefined') {
-        const kemiskinanData = NUSASTAT_DATA.kemiskinan.data.map(d => ({ label: d.periode, value: d.nilai }));
-        document.getElementById('chartKemiskinanContainer').innerHTML = NUSASTAT_CHARTS.lineChart(kemiskinanData, { width: 800, height: 300 });
-
-        const pengangguranData = NUSASTAT_DATA.pengangguranAgustus.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
-        document.getElementById('chartPengangguranContainer').innerHTML = NUSASTAT_CHARTS.barChart(pengangguranData, { width: 800, height: 300 });
-
-        const ipmData = NUSASTAT_DATA.ipm.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
-        document.getElementById('chartIpmContainer').innerHTML = NUSASTAT_CHARTS.lineChart(ipmData, { width: 800, height: 300 });
-      }
-    });
-  </script>
+  <script src="sosial.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab Eksperimental — NusaStat</title>
+  <title>Lab Statistik Eksperimental — NusaStat</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
     <div class="header-container">
       <div class="logo">
         <h1>NusaStat</h1>
-        <p>Portal Statistik Nusantara — BPS Official Data</p>
+        <p>Portal Statistik Nusantara</p>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
       <nav>
@@ -28,65 +28,120 @@
   </header>
 
   <main>
-    <section>
-      <h2>Lab Eksperimental & Proyeksi Analitik</h2>
-      <p>Modul simulasi dan estimasi statistik eksperimental berbasis tren historis BPS. Catatan: Angka di halaman ini merupakan hasil model simulasi/proyeksi matematika dan <strong>bukan</strong> angka resmi BPS.</p>
+    <section class="teaser-band">
+      <h3>Lab Statistik Eksperimental</h3>
+      <p>Statistik eksperimental diterbitkan lengkap dengan metodologinya dan diberi label sebagai estimasi. Inovasi ini dirancang untuk melengkapi, bukan menggantikan, publikasi statistik resmi. Setiap modul angka di bawah ini berstatus <strong>Estimasi eksperimental</strong>.</p>
+      <div class="teaser-modules">
+        <span class="lab-badge">M1: Estimasi Wilayah Kecil</span>
+        <span class="lab-badge">M2: PDB Kilat (Cahaya Malam)</span>
+        <span class="lab-badge">M3: Indeks Mobilitas & Wisata</span>
+        <span class="lab-badge">M4: Inflasi Scanner Harian</span>
+        <span class="lab-badge">M5: Perdagangan Pelabuhan (Satelit)</span>
+      </div>
     </section>
 
-    <div class="card">
-      <h3>Simulasi Proyeksi Penduduk (2025–2030)</h3>
-      <p>Berdasarkan tingkat pertumbuhan historis antara Sensus 2010 dan 2020 serta proyeksi 2024, berikut adalah model estimasi eksperimental pertumbuhan penduduk:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Tahun (Proyeksi Model)</th>
-            <th>Estimasi Populasi (Juta Jiwa)</th>
-            <th>Catatan Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>2025 (Est)</td><td>285,3</td><td>Model Eksperimental (Linear Trend)</td></tr>
-          <tr><td>2026 (Est)</td><td>289,1</td><td>Model Eksperimental (Linear Trend)</td></tr>
-          <tr><td>2027 (Est)</td><td>292,9</td><td>Model Eksperimental (Linear Trend)</td></tr>
-          <tr><td>2028 (Est)</td><td>296,7</td><td>Model Eksperimental (Linear Trend)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card">
-      <h3>Simulasi Skenario Pertumbuhan PDB</h3>
-      <p>Simulasi dampak perubahan investasi terhadap proyeksi PDB nasional (model toy ekonomi).</p>
-      <div style="margin-top: 1rem;">
-        <label for="sliderInvestasi"><strong>Faktor Stimulus Investasi (%):</strong> <span id="valInvestasi">5</span>%</label><br>
-        <input type="range" id="sliderInvestasi" min="1" max="10" value="5" style="width: 100%; margin: 1rem 0;">
-        <p>Proyeksi Pertumbuhan PDB dengan Stimulasi: <strong id="resPdbSim" style="color: var(--accent); font-size: 1.25rem;">5,25%</strong></p>
+    <!-- Modul 1 -->
+    <section class="card" style="margin-bottom: 2rem;">
+      <h3>Modul 1: Estimasi Kemiskinan Wilayah Kecil (Small Area Estimation)</h3>
+      <p>Pilih provinsi untuk melihat estimasi kerentanan tingkat wilayah:</p>
+      
+      <div style="margin-bottom: 1.5rem;">
+        <label for="labPilihProvinsi" style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Pilih Provinsi:</label>
+        <select id="labPilihProvinsi" style="padding: 0.5rem 1rem; font-size: 1rem; border-radius: 6px; border: 1px solid var(--border); background-color: var(--card-bg); color: var(--text-primary); width: 100%; max-width: 400px;"></select>
       </div>
-    </div>
+
+      <div id="labDetailProvinsi" class="detail-panel" style="margin-bottom: 1rem;">
+        <!-- Filled by lab.js -->
+      </div>
+
+      <div style="background-color: #f8fafc; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 0 6px 6px 0; font-size: 0.9rem;">
+        <strong>Catatan Metode:</strong> Small area estimation menggabungkan survei rumah tangga dengan citra satelit dan machine learning (metode yang dikembangkan World Bank; diterapkan antara lain di Sri Lanka, Meksiko, dan Ghana). Survei biasa hanya representatif sampai level kabupaten — metode ini mengestimasi sampai wilayah kecil.
+      </div>
+    </section>
+
+    <!-- Modul 2 -->
+    <section class="chart-container">
+      <h3>Modul 2: PDB Kilat dari Cahaya Malam (Nowcasting VIIRS)</h3>
+      <p>Indeks bulanan aktivitas ekonomi dari citra satelit penginderaan jauh (Base Jan 2024 = 100).</p>
+      
+      <div class="toggle-group" style="margin-bottom: 1rem;">
+        <button id="toggleResmi" class="toggle-btn">Tampilkan Marker PDB Resmi Tahunan</button>
+      </div>
+
+      <div id="grafikKilat"></div>
+      <div class="chip">Estimasi eksperimental · Satelit VIIRS</div>
+
+      <div style="background-color: #f8fafc; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 0 6px 6px 0; font-size: 0.9rem; margin-top: 1rem;">
+        <strong>Catatan Metode:</strong> Nowcasting PDB dari cahaya malam satelit VIIRS. Paper IMF (Januari 2026): menambah data cahaya malam menaikkan akurasi model PDB 13,85%; korelasi intensitas cahaya malam dengan PDB di atas 0,85. PDB resmi terbit 30–45 hari setelah triwulan berakhir; PDB Kilat memberi estimasi awal bulanan.
+      </div>
+    </section>
+
+    <!-- Modul 3 -->
+    <section class="card" style="margin-bottom: 2rem;">
+      <h3>Modul 3: Indeks Mobilitas & Wisata (Mobile Positioning Data)</h3>
+      <p>Pilih provinsi asal untuk melihat arus mobilitas antarprovinsi berdasarkan sinyal seluler:</p>
+
+      <div style="margin-bottom: 1.5rem;">
+        <label for="labPilihAsal" style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Pilih Provinsi Asal:</label>
+        <select id="labPilihAsal" style="padding: 0.5rem 1rem; font-size: 1rem; border-radius: 6px; border: 1px solid var(--border); background-color: var(--card-bg); color: var(--text-primary); width: 100%; max-width: 400px;"></select>
+      </div>
+
+      <div id="grafikMobilitas" style="margin-bottom: 1rem;"></div>
+      <div class="chip">Estimasi eksperimental · MPD Seluler</div>
+
+      <div style="background-color: #f8fafc; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 0 6px 6px 0; font-size: 0.9rem; margin-top: 1rem;">
+        <strong>Catatan Metode:</strong> Mobile positioning data (MPD) dari jaringan seluler. BPS memakai MPD sejak 2016 untuk statistik wisatawan lintas batas dan komuter; di Estonia korelasi MPD dengan statistik wisata konvensional mencapai 0,99.
+      </div>
+    </section>
+
+    <!-- Modul 4 -->
+    <section class="chart-container">
+      <h3>Modul 4: Inflasi Scanner Harian (Retail & Web Scraping)</h3>
+      <p>Indeks harga harian 30 hari untuk komoditas strategis (Base Hari 1 = 100).</p>
+
+      <div class="toggle-group" style="margin-bottom: 1rem;">
+        <button class="toggle-btn aktif" data-komoditas="beras">Beras</button>
+        <button class="toggle-btn" data-komoditas="minyakGoreng">Minyak Goreng</button>
+        <button class="toggle-btn" data-komoditas="cabaiMerah">Cabai Merah</button>
+      </div>
+
+      <div id="grafikScanner"></div>
+      <div class="chip">Estimasi eksperimental · Scanner Kasir & Web Scraping</div>
+
+      <div style="background-color: #f8fafc; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 0 6px 6px 0; font-size: 0.9rem; margin-top: 1rem;">
+        <strong>Catatan Metode:</strong> Data scanner kasir ritel dan harga hasil web-scraping, seperti dipakai ONS Inggris; indeks harga multilateral QU-GK dan GEKS-Jevons menangani jutaan harga, menggantikan pencatatan manual ratusan barang.
+      </div>
+    </section>
+
+    <!-- Modul 5 -->
+    <section class="card" style="margin-bottom: 2rem;">
+      <h3>Modul 5: Perdagangan Pelabuhan dari Satelit & AIS</h3>
+      <p>Pilih pelabuhan utama untuk melihat indeks perdagangan bulanan tahun 2025 (Base Jan = 100):</p>
+
+      <div style="margin-bottom: 1.5rem;">
+        <label for="labPilihPelabuhan" style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Pilih Pelabuhan:</label>
+        <select id="labPilihPelabuhan" style="padding: 0.5rem 1rem; font-size: 1rem; border-radius: 6px; border: 1px solid var(--border); background-color: var(--card-bg); color: var(--text-primary); width: 100%; max-width: 400px;"></select>
+      </div>
+
+      <div id="grafikPelabuhan" style="margin-bottom: 1rem;"></div>
+      <div class="chip">Estimasi eksperimental · Radar SAR & AIS</div>
+
+      <div style="background-color: #f8fafc; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 0 6px 6px 0; font-size: 0.9rem; margin-top: 1rem;">
+        <strong>Catatan Metode:</strong> Nowcasting perdagangan pelabuhan dari citra radar SAR dan pelacakan kapal AIS; sebuah studi mencapai R² 0,945 untuk nilai perdagangan pelabuhan AS, dan tetap bekerja saat kapal mematikan transponder.
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
-    <p>Dilisensikan di bawah MIT License.</p>
+    <p>Angka headline bersumber dari publikasi Badan Pusat Statistik (BPS). NusaStat adalah portal konsep independen dan bukan situs resmi BPS; angka eksperimental selalu diberi label.</p>
+    <p>&copy; 2026 NusaStat. Dilisensikan di bawah MIT License.</p>
   </footer>
 
   <script src="data-indikator.js"></script>
+  <script src="data-provinsi.js"></script>
+  <script src="data-lab.js"></script>
   <script src="charts.js"></script>
   <script src="nav.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const slider = document.getElementById('sliderInvestasi');
-      const valSpan = document.getElementById('valInvestasi');
-      const resSpan = document.getElementById('resPdbSim');
-
-      if (slider && valSpan && resSpan) {
-        slider.addEventListener('input', () => {
-          const v = parseFloat(slider.value);
-          valSpan.textContent = v;
-          const sim = 5.03 + (v - 5) * 0.15;
-          resSpan.textContent = NUSASTAT_CHARTS.fmtID(sim, 2) + '%';
-        });
-      }
-    });
-  </script>
+  <script src="lab.js"></script>
 </body>
 </html>

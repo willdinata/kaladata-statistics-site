@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Metode & Sumber — NusaStat</title>
+  <title>Metode & Sumber Data — NusaStat</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
     <div class="header-container">
       <div class="logo">
         <h1>NusaStat</h1>
-        <p>Portal Statistik Nusantara — BPS Official Data</p>
+        <p>Portal Statistik Nusantara</p>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
       <nav>
@@ -29,35 +29,131 @@
 
   <main>
     <section>
-      <h2>Metodologi & Sumber Data</h2>
-      <p>Transparansi sumber data, definisi operasional, dan metodologi kompilasi yang digunakan dalam portal NusaStat.</p>
+      <h2>Metode, Sumber Data, & Transparansi</h2>
+      <p>NusaStat berkomitmen pada transparansi penuh. Halaman ini mendokumentasikan daftar seluruh indikator utama, perbedaan antara statistik resmi dan eksperimental, metode pemodelan lab, serta panduan membaca angka.</p>
     </section>
 
-    <div class="card">
-      <h3>Sumber Data Resmi</h3>
-      <p>Seluruh indikator utama, historis, dan demografi dalam portal ini bersumber langsung dari publikasi resmi <strong>Badan Pusat Statistik (BPS) Republik Indonesia</strong>. Tidak ada pemanggilan data eksternal (fetch/XHR), memastikan integritas dan ketersediaan offline penuh.</p>
-    </div>
+    <section>
+      <h3>Tabel Indikator Utama BPS</h3>
+      <p>Daftar lengkap angka headline yang disajikan di portal ini bersumber langsung dari publikasi resmi Badan Pusat Statistik (BPS).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Indikator</th>
+            <th>Nilai</th>
+            <th>Sumber</th>
+            <th>Tahun / Periode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sensus Penduduk 2010</td>
+            <td>237,64 juta jiwa</td>
+            <td>BPS</td>
+            <td>2010</td>
+          </tr>
+          <tr>
+            <td>Sensus Penduduk 2020</td>
+            <td>270,20 juta jiwa</td>
+            <td>BPS</td>
+            <td>2020</td>
+          </tr>
+          <tr>
+            <td>Proyeksi Penduduk 2024</td>
+            <td>281,6 juta jiwa</td>
+            <td>BPS</td>
+            <td>2024</td>
+          </tr>
+          <tr>
+            <td>Pertumbuhan PDB Riil</td>
+            <td>5,03 % yoy</td>
+            <td>BPS</td>
+            <td>2024</td>
+          </tr>
+          <tr>
+            <td>Inflasi Tahunan (Desember)</td>
+            <td>1,57 % yoy</td>
+            <td>BPS</td>
+            <td>2024</td>
+          </tr>
+          <tr>
+            <td>PDB per Kapita</td>
+            <td>78,4 juta rupiah</td>
+            <td>BPS</td>
+            <td>2024</td>
+          </tr>
+          <tr>
+            <td>Tingkat Kemiskinan</td>
+            <td>8,57 %</td>
+            <td>BPS</td>
+            <td>September 2024</td>
+          </tr>
+          <tr>
+            <td>Jumlah Penduduk Miskin</td>
+            <td>24,06 juta jiwa</td>
+            <td>BPS</td>
+            <td>September 2024</td>
+          </tr>
+          <tr>
+            <td>Tingkat Pengangguran Terbuka</td>
+            <td>4,91 %</td>
+            <td>BPS</td>
+            <td>Agustus 2024</td>
+          </tr>
+          <tr>
+            <td>Indeks Pembangunan Manusia (IPM)</td>
+            <td>74,20 poin</td>
+            <td>BPS</td>
+            <td>2024</td>
+          </tr>
+          <tr>
+            <td>Rasio Gini (Ketimpangan)</td>
+            <td>0,381</td>
+            <td>BPS</td>
+            <td>September 2024</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-    <div class="card">
-      <h3>Definisi Operasional Singkat</h3>
-      <ul style="padding-left: 1.5rem; margin-top: 0.5rem; color: var(--text-secondary);">
-        <li><strong>PDB (% yoy):</strong> Pertumbuhan Produk Domestik Bruto riil dibandingkan dengan triwulan/tahun yang sama pada tahun sebelumnya.</li>
-        <li><strong>Tingkat Kemiskinan:</strong> Persentase penduduk yang memiliki pengeluaran per kapita di bawah Garis Kemiskinan.</li>
-        <li><strong>Tingkat Pengangguran Terbuka (TPT):</strong> Persentase angkatan kerja yang tidak bekerja dan sedang mencari pekerjaan.</li>
-        <li><strong>Indeks Pembangunan Manusia (IPM):</strong> Ukuran capaian pembangunan manusia berbasis tiga dimensi dasar: umur panjang dan hidup sehat, pengetahuan, serta standar hidup layak.</li>
-        <li><strong>Rasio Gini:</strong> Ukuran ketimpangan distribusi pengeluaran penduduk dengan rentang 0 (pemerataan sempurna) hingga 1 (ketimpangan penuh).</li>
+    <section class="card">
+      <h3>Statistik Resmi vs Statistik Eksperimental</h3>
+      <p><strong>Statistik Resmi:</strong> Dihasilkan melalui sensus, survei nasional (Susenas, Sakernas), dan penghitungan makroekonomi yang dilakukan secara ketat oleh Badan Pusat Statistik (BPS) sesuai standar internasional PBB.</p>
+      <p><strong>Statistik Eksperimental:</strong> Dihasilkan melalui pendekatan pemodelan mutakhir (nowcasting satelit, small area estimation, mobile positioning data, dan retail scanner data). Statistik eksperimental dipublikasikan untuk menguji metode baru, memberikan kecepatan (timeliness), dan memperkaya analisis — <em>mereka melengkapi, tidak pernah menggantikan, statistik resmi BPS</em>.</p>
+    </section>
+
+    <section class="card">
+      <h3>Metodologi 5 Modul Lab Eksperimental & Bukti Empiris</h3>
+      <ul style="list-style-type: disc; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1rem; color: var(--text-secondary);">
+        <li>
+          <strong>M1: Estimasi Kemiskinan Wilayah Kecil:</strong> Small area estimation menggabungkan survei rumah tangga dengan citra satelit dan machine learning (metode yang dikembangkan World Bank; diterapkan antara lain di Sri Lanka, Meksiko, dan Ghana). Survei biasa hanya representatif sampai level kabupaten — metode ini mengestimasi sampai wilayah kecil.
+        </li>
+        <li>
+          <strong>M2: PDB Kilat dari Cahaya Malam:</strong> Nowcasting PDB dari cahaya malam satelit VIIRS. Paper IMF (Januari 2026): menambah data cahaya malam menaikkan akurasi model PDB 13,85%; korelasi intensitas cahaya malam dengan PDB di atas 0,85. PDB resmi terbit 30–45 hari setelah triwulan berakhir; PDB Kilat memberi estimasi awal bulanan.
+        </li>
+        <li>
+          <strong>M3: Indeks Mobilitas & Wisata:</strong> Mobile positioning data (MPD) dari jaringan seluler. BPS memakai MPD sejak 2016 untuk statistik wisatawan lintas batas dan komuter; di Estonia korelasi MPD dengan statistik wisata konvensional mencapai 0,99.
+        </li>
+        <li>
+          <strong>M4: Inflasi Scanner Harian:</strong> Data scanner kasir ritel dan harga hasil web-scraping, seperti dipakai ONS Inggris; indeks harga multilateral QU-GK dan GEKS-Jevons menangani jutaan harga, menggantikan pencatatan manual ratusan barang.
+        </li>
+        <li>
+          <strong>M5: Perdagangan Pelabuhan dari Satelit:</strong> Nowcasting perdagangan pelabuhan dari citra radar SAR dan pelacakan kapal AIS; sebuah studi mencapai R² 0,945 untuk nilai perdagangan pelabuhan AS, dan tetap bekerja saat kapal mematikan transponder.
+        </li>
       </ul>
-    </div>
+    </section>
 
-    <div class="card">
-      <h3>Lisensi & Ketentuan Penggunaan</h3>
-      <p>Portal NusaStat dan kode sumber aplikasi ini dirilis di bawah <strong>MIT License</strong>. Silakan merujuk pada file LICENSE di repositori untuk rincian selengkapnya.</p>
-    </div>
+    <section class="card">
+      <h3>Panduan Membaca Portal NusaStat</h3>
+      <p><strong>1. Chip Sumber & Tahun:</strong> Setiap kartu indikator dan grafik dilengkapi chip abu-abu (contoh: <code>BPS · 2024</code>) yang menunjukkan asal instansi dan tahun rilis data.</p>
+      <p><strong>2. Format Angka (Koma Desimal):</strong> Mengikuti kaidah penulisan Indonesia (EYD), portal ini menggunakan koma (<code>,</code>) sebagai pemisah desimal (misalnya <code>8,57%</code> dan <code>0,381</code>) dan titik sebagai pemisah ribuan.</p>
+      <p><strong>3. Label "Estimasi Eksperimental":</strong> Seluruh modul di Lab Statistik Eksperimental wajib mencantumkan label ini agar pembaca dapat membedakannya secara tegas dari publikasi resmi pemerintah.</p>
+    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
-    <p>Dilisensikan di bawah MIT License.</p>
+    <p>Angka headline bersumber dari publikasi Badan Pusat Statistik (BPS). NusaStat adalah portal konsep independen dan bukan situs resmi BPS; angka eksperimental selalu diberi label.</p>
+    <p>&copy; 2026 NusaStat. Dilisensikan di bawah MIT License.</p>
   </footer>
 
   <script src="nav.js"></script>
