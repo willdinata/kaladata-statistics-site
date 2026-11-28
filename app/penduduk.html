@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistik Penduduk — NusaStat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <h1>NusaStat</h1>
+        <p>Portal Statistik Nusantara — BPS Official Data</p>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav>
+        <ul id="navList">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="lab.html">Lab Eksperimental</a></li>
+          <li><a href="metode.html">Metode & Sumber</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Statistik Kependudukan Indonesia</h2>
+      <p>Data demografi nasional berdasarkan Sensus Penduduk dan proyeksi resmi Badan Pusat Statistik (BPS).</p>
+    </section>
+
+    <div class="grid-cards">
+      <div class="card">
+        <h3>Sensus Penduduk 2010</h3>
+        <div class="stat-value">237,64 juta</div>
+        <div class="stat-note">Sumber: BPS (SP2010)</div>
+      </div>
+      <div class="card">
+        <h3>Sensus Penduduk 2020</h3>
+        <div class="stat-value">270,20 juta</div>
+        <div class="stat-note">Sumber: BPS (SP2020)</div>
+      </div>
+      <div class="card">
+        <h3>Proyeksi Penduduk 2024</h3>
+        <div class="stat-value">281,6 juta</div>
+        <div class="stat-note">Pertengahan 2024 (BPS)</div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <h3>Sebaran Penduduk 6 Provinsi Terbesar (Sensus 2020)</h3>
+      <div id="chartProvinsiContainer"></div>
+    </div>
+
+    <div class="card">
+      <h3>Tabel Rincian Populasi Provinsi (SP2020)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Provinsi</th>
+            <th>Populasi (Juta Jiwa)</th>
+            <th>Tahun</th>
+            <th>Sumber</th>
+          </tr>
+        </thead>
+        <tbody id="tabelProvinsiBody">
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
+    <p>Dilisensikan di bawah MIT License.</p>
+  </footer>
+
+  <script src="data-indikator.js"></script>
+  <script src="data-provinsi.js"></script>
+  <script src="charts.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof NUSASTAT_PROVINSI !== 'undefined' && typeof NUSASTAT_CHARTS !== 'undefined') {
+        const provData = NUSASTAT_PROVINSI.data.map(d => ({ nama: d.nama, nilai: d.populasi }));
+        document.getElementById('chartProvinsiContainer').innerHTML = NUSASTAT_CHARTS.hbarChart(provData, { width: 800, height: 280 });
+
+        const tbody = document.getElementById('tabelProvinsiBody');
+        NUSASTAT_PROVINSI.data.forEach(p => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${p.nama}</td><td>${NUSASTAT_CHARTS.fmtID(p.populasi, 2)}</td><td>${p.tahun}</td><td>${p.sumber}</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

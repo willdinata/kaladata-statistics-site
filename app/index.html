@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NusaStat — Portal Statistik Nusantara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <h1>NusaStat</h1>
+        <p>Portal Statistik Nusantara — BPS Official Data</p>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav>
+        <ul id="navList">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="lab.html">Lab Eksperimental</a></li>
+          <li><a href="metode.html">Metode & Sumber</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Selamat Datang di NusaStat</h2>
+      <p>Pusat informasi dan visualisasi data statistik resmi Republik Indonesia. Menyajikan data makroekonomi, kependudukan, sosial, dan ketenagakerjaan yang bersumber langsung dari Badan Pusat Statistik (BPS).</p>
+    </section>
+
+    <div class="grid-cards" id="headlineCards">
+      <div class="card">
+        <h3>Pertumbuhan PDB 2024</h3>
+        <div class="stat-value" id="statPdb">5,03%</div>
+        <div class="stat-note">Sumber: BPS (yoy)</div>
+      </div>
+      <div class="card">
+        <h3>Jumlah Penduduk 2024</h3>
+        <div class="stat-value" id="statPenduduk">281,6 juta</div>
+        <div class="stat-note">Proyeksi Pertengahan 2024 (BPS)</div>
+      </div>
+      <div class="card">
+        <h3>Tingkat Kemiskinan Sep 2024</h3>
+        <div class="stat-value" id="statKemiskinan">8,57%</div>
+        <div class="stat-note">24,06 juta jiwa (BPS)</div>
+      </div>
+      <div class="card">
+        <h3>Indeks Pembangunan Manusia</h3>
+        <div class="stat-value" id="statIpm">74,20</div>
+        <div class="stat-note">Tahun 2024 (BPS)</div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <h3>Tren Pertumbuhan PDB Indonesia (% yoy)</h3>
+      <div id="chartPdbContainer"></div>
+    </div>
+
+    <div class="chart-container">
+      <h3>Tren Inflasi Desember (% yoy)</h3>
+      <div id="chartInflasiContainer"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
+    <p>Dilisensikan di bawah MIT License.</p>
+  </footer>
+
+  <script src="data-indikator.js"></script>
+  <script src="charts.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof NUSASTAT_DATA !== 'undefined' && typeof NUSASTAT_CHARTS !== 'undefined') {
+        const pdbData = NUSASTAT_DATA.pertumbuhanPdb.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
+        document.getElementById('chartPdbContainer').innerHTML = NUSASTAT_CHARTS.barChart(pdbData, { width: 800, height: 320 });
+
+        const inflasiData = NUSASTAT_DATA.inflasiDesember.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
+        document.getElementById('chartInflasiContainer').innerHTML = NUSASTAT_CHARTS.lineChart(inflasiData, { width: 800, height: 320 });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistik Sosial — NusaStat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <h1>NusaStat</h1>
+        <p>Portal Statistik Nusantara — BPS Official Data</p>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav>
+        <ul id="navList">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="lab.html">Lab Eksperimental</a></li>
+          <li><a href="metode.html">Metode & Sumber</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Statistik Sosial & Kesejahteraan</h2>
+      <p>Data tingkat kemiskinan, pengangguran terbuka, Indeks Pembangunan Manusia (IPM), dan Rasio Gini dari Badan Pusat Statistik (BPS).</p>
+    </section>
+
+    <div class="grid-cards">
+      <div class="card">
+        <h3>Tingkat Kemiskinan Sep 2024</h3>
+        <div class="stat-value">8,57%</div>
+        <div class="stat-note">24,06 juta jiwa (BPS)</div>
+      </div>
+      <div class="card">
+        <h3>Pengangguran Agustus 2024</h3>
+        <div class="stat-value">4,91%</div>
+        <div class="stat-note">Sumber: BPS</div>
+      </div>
+      <div class="card">
+        <h3>Indeks Pembangunan Manusia 2024</h3>
+        <div class="stat-value">74,20</div>
+        <div class="stat-note">Sumber: BPS</div>
+      </div>
+      <div class="card">
+        <h3>Rasio Gini Sep 2024</h3>
+        <div class="stat-value">0,381</div>
+        <div class="stat-note">Maret 2024: 0,379 (BPS)</div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <h3>Perkembangan Tingkat Kemiskinan (%)</h3>
+      <div id="chartKemiskinanContainer"></div>
+    </div>
+
+    <div class="chart-container">
+      <h3>Tingkat Pengangguran Terbuka Agustus (%)</h3>
+      <div id="chartPengangguranContainer"></div>
+    </div>
+
+    <div class="chart-container">
+      <h3>Indeks Pembangunan Manusia (IPM)</h3>
+      <div id="chartIpmContainer"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
+    <p>Dilisensikan di bawah MIT License.</p>
+  </footer>
+
+  <script src="data-indikator.js"></script>
+  <script src="charts.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof NUSASTAT_DATA !== 'undefined' && typeof NUSASTAT_CHARTS !== 'undefined') {
+        const kemiskinanData = NUSASTAT_DATA.kemiskinan.data.map(d => ({ label: d.periode, value: d.nilai }));
+        document.getElementById('chartKemiskinanContainer').innerHTML = NUSASTAT_CHARTS.lineChart(kemiskinanData, { width: 800, height: 300 });
+
+        const pengangguranData = NUSASTAT_DATA.pengangguranAgustus.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
+        document.getElementById('chartPengangguranContainer').innerHTML = NUSASTAT_CHARTS.barChart(pengangguranData, { width: 800, height: 300 });
+
+        const ipmData = NUSASTAT_DATA.ipm.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
+        document.getElementById('chartIpmContainer').innerHTML = NUSASTAT_CHARTS.lineChart(ipmData, { width: 800, height: 300 });
+      }
+    });
+  </script>
+</body>
+</html>

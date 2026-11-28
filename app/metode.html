@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metode & Sumber — NusaStat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <h1>NusaStat</h1>
+        <p>Portal Statistik Nusantara — BPS Official Data</p>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav>
+        <ul id="navList">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="lab.html">Lab Eksperimental</a></li>
+          <li><a href="metode.html">Metode & Sumber</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Metodologi & Sumber Data</h2>
+      <p>Transparansi sumber data, definisi operasional, dan metodologi kompilasi yang digunakan dalam portal NusaStat.</p>
+    </section>
+
+    <div class="card">
+      <h3>Sumber Data Resmi</h3>
+      <p>Seluruh indikator utama, historis, dan demografi dalam portal ini bersumber langsung dari publikasi resmi <strong>Badan Pusat Statistik (BPS) Republik Indonesia</strong>. Tidak ada pemanggilan data eksternal (fetch/XHR), memastikan integritas dan ketersediaan offline penuh.</p>
+    </div>
+
+    <div class="card">
+      <h3>Definisi Operasional Singkat</h3>
+      <ul style="padding-left: 1.5rem; margin-top: 0.5rem; color: var(--text-secondary);">
+        <li><strong>PDB (% yoy):</strong> Pertumbuhan Produk Domestik Bruto riil dibandingkan dengan triwulan/tahun yang sama pada tahun sebelumnya.</li>
+        <li><strong>Tingkat Kemiskinan:</strong> Persentase penduduk yang memiliki pengeluaran per kapita di bawah Garis Kemiskinan.</li>
+        <li><strong>Tingkat Pengangguran Terbuka (TPT):</strong> Persentase angkatan kerja yang tidak bekerja dan sedang mencari pekerjaan.</li>
+        <li><strong>Indeks Pembangunan Manusia (IPM):</strong> Ukuran capaian pembangunan manusia berbasis tiga dimensi dasar: umur panjang dan hidup sehat, pengetahuan, serta standar hidup layak.</li>
+        <li><strong>Rasio Gini:</strong> Ukuran ketimpangan distribusi pengeluaran penduduk dengan rentang 0 (pemerataan sempurna) hingga 1 (ketimpangan penuh).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Lisensi & Ketentuan Penggunaan</h3>
+      <p>Portal NusaStat dan kode sumber aplikasi ini dirilis di bawah <strong>MIT License</strong>. Silakan merujuk pada file LICENSE di repositori untuk rincian selengkapnya.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
+    <p>Dilisensikan di bawah MIT License.</p>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Eksperimental — NusaStat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <h1>NusaStat</h1>
+        <p>Portal Statistik Nusantara — BPS Official Data</p>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav>
+        <ul id="navList">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="lab.html">Lab Eksperimental</a></li>
+          <li><a href="metode.html">Metode & Sumber</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Lab Eksperimental & Proyeksi Analitik</h2>
+      <p>Modul simulasi dan estimasi statistik eksperimental berbasis tren historis BPS. Catatan: Angka di halaman ini merupakan hasil model simulasi/proyeksi matematika dan <strong>bukan</strong> angka resmi BPS.</p>
+    </section>
+
+    <div class="card">
+      <h3>Simulasi Proyeksi Penduduk (2025–2030)</h3>
+      <p>Berdasarkan tingkat pertumbuhan historis antara Sensus 2010 dan 2020 serta proyeksi 2024, berikut adalah model estimasi eksperimental pertumbuhan penduduk:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tahun (Proyeksi Model)</th>
+            <th>Estimasi Populasi (Juta Jiwa)</th>
+            <th>Catatan Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2025 (Est)</td><td>285,3</td><td>Model Eksperimental (Linear Trend)</td></tr>
+          <tr><td>2026 (Est)</td><td>289,1</td><td>Model Eksperimental (Linear Trend)</td></tr>
+          <tr><td>2027 (Est)</td><td>292,9</td><td>Model Eksperimental (Linear Trend)</td></tr>
+          <tr><td>2028 (Est)</td><td>296,7</td><td>Model Eksperimental (Linear Trend)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Simulasi Skenario Pertumbuhan PDB</h3>
+      <p>Simulasi dampak perubahan investasi terhadap proyeksi PDB nasional (model toy ekonomi).</p>
+      <div style="margin-top: 1rem;">
+        <label for="sliderInvestasi"><strong>Faktor Stimulus Investasi (%):</strong> <span id="valInvestasi">5</span>%</label><br>
+        <input type="range" id="sliderInvestasi" min="1" max="10" value="5" style="width: 100%; margin: 1rem 0;">
+        <p>Proyeksi Pertumbuhan PDB dengan Stimulasi: <strong id="resPdbSim" style="color: var(--accent); font-size: 1.25rem;">5,25%</strong></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
+    <p>Dilisensikan di bawah MIT License.</p>
+  </footer>
+
+  <script src="data-indikator.js"></script>
+  <script src="charts.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const slider = document.getElementById('sliderInvestasi');
+      const valSpan = document.getElementById('valInvestasi');
+      const resSpan = document.getElementById('resPdbSim');
+
+      if (slider && valSpan && resSpan) {
+        slider.addEventListener('input', () => {
+          const v = parseFloat(slider.value);
+          valSpan.textContent = v;
+          const sim = 5.03 + (v - 5) * 0.15;
+          resSpan.textContent = NUSASTAT_CHARTS.fmtID(sim, 2) + '%';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
