@@ -39,5 +39,5 @@ const dossier = buildDossier(outputDir, {
   app_max_bytes: 16777216,
 });
 
-writeFileSync(join(outputDir, 'dossier.json'), JSON.stringify(dossier, null, 2));
+writeFileSync(join(outputDir, 'dossier.json'), dossier);
 console.log('[main] Dossier built successfully.');

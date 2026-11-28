@@ -11,7 +11,7 @@
     <div class="header-container">
       <div class="logo">
         <h1>NusaStat</h1>
-        <p>Portal Statistik Nusantara — BPS Official Data</p>
+        <p>Portal Statistik Nusantara</p>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
       <nav>
@@ -30,80 +30,57 @@
   <main>
     <section>
       <h2>Statistik Ekonomi Indonesia</h2>
-      <p>Perkembangan Produk Domestik Bruto (PDB), tingkat inflasi tahunan, dan PDB per kapita berdasarkan rilis resmi BPS.</p>
+      <p>Perkembangan Produk Domestik Bruto (PDB), tingkat inflasi tahunan, PDB per kapita, dan indikator ketenagakerjaan berdasarkan rilis resmi Badan Pusat Statistik (BPS).</p>
     </section>
 
-    <div class="grid-cards">
-      <div class="card">
-        <h3>PDB per Kapita 2024</h3>
-        <div class="stat-value">Rp78,4 juta</div>
-        <div class="stat-note">Sumber: BPS (Tahun 2024)</div>
+    <section>
+      <div class="grid-cards" id="kartuEkonomi">
+        <!-- Filled by ekonomi.js -->
       </div>
-      <div class="card">
-        <h3>Pertumbuhan PDB 2024</h3>
-        <div class="stat-value">5,03%</div>
-        <div class="stat-note">Sumber: BPS (yoy)</div>
+    </section>
+
+    <section class="chart-container">
+      <h3>Eksplorator Indikator Makroekonomi</h3>
+      <p>Pilih indikator di bawah untuk melihat tren historis secara interaktif.</p>
+
+      <div class="toggle-group">
+        <button class="toggle-btn aktif" data-target="pdb">Pertumbuhan PDB</button>
+        <button class="toggle-btn" data-target="inflasi">Inflasi Desember</button>
+        <button class="toggle-btn" data-target="pengangguran">Pengangguran Agustus</button>
       </div>
-      <div class="card">
-        <h3>Inflasi Desember 2024</h3>
-        <div class="stat-value">1,57%</div>
-        <div class="stat-note">Sumber: BPS (yoy)</div>
+
+      <div style="margin-bottom: 1rem;">
+        <strong id="statReadout" style="font-size: 1.25rem; color: var(--accent);">--</strong>
       </div>
-    </div>
+      <p id="descParagraph" style="margin-bottom: 1.5rem;"></p>
 
-    <div class="chart-container">
-      <h3>Pertumbuhan PDB (% yoy, 2019–2024)</h3>
-      <div id="chartPdbEkonomi"></div>
-    </div>
+      <div id="grafikEkonomi"></div>
+      <div class="chip">BPS · Data Makroekonomi</div>
+    </section>
 
-    <div class="chart-container">
-      <h3>Inflasi Desember (% yoy, 2019–2024)</h3>
-      <div id="chartInflasiEkonomi"></div>
-    </div>
-
-    <div class="card">
-      <h3>Tabel Data Makroekonomi</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Tahun</th>
-            <th>Pertumbuhan PDB (% yoy)</th>
-            <th>Inflasi Desember (% yoy)</th>
-            <th>Sumber</th>
-          </tr>
-        </thead>
-        <tbody id="tabelEkonomiBody">
-        </tbody>
-      </table>
-    </div>
+    <section class="card">
+      <h3>Apa Arti Indikator Ini bagi Rumah Tangga & Bisnis?</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+        <div>
+          <h4>Bagi Rumah Tangga</h4>
+          <p>Pertumbuhan PDB dan kesempatan kerja (pengangguran rendah) menentukan ketersediaan lapangan kerja dan kenaikan upah riil. Sementara itu, tingkat inflasi yang terkendali menjaga daya beli terhadap kebutuhan pokok sehari-hari.</p>
+        </div>
+        <div>
+          <h4>Bagi Dunia Bisnis & Investor</h4>
+          <p>PDB per kapita dan pertumbuhan PDB memberikan sinyal ukuran pasar dan potensi ekspansi permintaan domestik. Stabilitas inflasi dan kepastian makroekonomi menjadi landasan penting dalam perencanaan investasi jangka panjang.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
-    <p>Dilisensikan di bawah MIT License.</p>
+    <p>Angka headline bersumber dari publikasi Badan Pusat Statistik (BPS). NusaStat adalah portal konsep independen dan bukan situs resmi BPS; angka eksperimental selalu diberi label.</p>
+    <p>&copy; 2026 NusaStat. Dilisensikan di bawah MIT License.</p>
   </footer>
 
   <script src="data-indikator.js"></script>
   <script src="charts.js"></script>
   <script src="nav.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (typeof NUSASTAT_DATA !== 'undefined' && typeof NUSASTAT_CHARTS !== 'undefined') {
-        const pdbData = NUSASTAT_DATA.pertumbuhanPdb.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
-        document.getElementById('chartPdbEkonomi').innerHTML = NUSASTAT_CHARTS.barChart(pdbData, { width: 800, height: 300 });
-
-        const inflasiData = NUSASTAT_DATA.inflasiDesember.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
-        document.getElementById('chartInflasiEkonomi').innerHTML = NUSASTAT_CHARTS.lineChart(inflasiData, { width: 800, height: 300 });
-
-        const tbody = document.getElementById('tabelEkonomiBody');
-        NUSASTAT_DATA.pertumbuhanPdb.data.forEach((p, i) => {
-          const inf = NUSASTAT_DATA.inflasiDesember.data[i];
-          const tr = document.createElement('tr');
-          tr.innerHTML = `<td>${p.tahun}</td><td>${NUSASTAT_CHARTS.fmtID(p.nilai, 2)}%</td><td>${NUSASTAT_CHARTS.fmtID(inf.nilai, 2)}%</td><td>BPS</td>`;
-          tbody.appendChild(tr);
-        });
-      }
-    });
-  </script>
+  <script src="ekonomi.js"></script>
 </body>
 </html>

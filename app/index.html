@@ -11,7 +11,7 @@
     <div class="header-container">
       <div class="logo">
         <h1>NusaStat</h1>
-        <p>Portal Statistik Nusantara — BPS Official Data</p>
+        <p>Portal Statistik Nusantara</p>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
       <nav>
@@ -29,62 +29,87 @@
 
   <main>
     <section>
-      <h2>Selamat Datang di NusaStat</h2>
-      <p>Pusat informasi dan visualisasi data statistik resmi Republik Indonesia. Menyajikan data makroekonomi, kependudukan, sosial, dan ketenagakerjaan yang bersumber langsung dari Badan Pusat Statistik (BPS).</p>
+      <h2>Portal Statistik Nusantara</h2>
+      <p>Pusat data mandiri menyajikan statistik makroekonomi, demografi, dan sosial Indonesia. Angka headline bersumber langsung dari publikasi resmi Badan Pusat Statistik (BPS), sementara angka eksperimental dan proyeksi model selalu diberi label secara transparan.</p>
     </section>
 
-    <div class="grid-cards" id="headlineCards">
-      <div class="card">
-        <h3>Pertumbuhan PDB 2024</h3>
-        <div class="stat-value" id="statPdb">5,03%</div>
-        <div class="stat-note">Sumber: BPS (yoy)</div>
+    <section>
+      <h2>Indikator Utama</h2>
+      <div class="grid-cards" id="kartuIndikator">
+        <!-- Filled by beranda.js -->
       </div>
-      <div class="card">
-        <h3>Jumlah Penduduk 2024</h3>
-        <div class="stat-value" id="statPenduduk">281,6 juta</div>
-        <div class="stat-note">Proyeksi Pertengahan 2024 (BPS)</div>
-      </div>
-      <div class="card">
-        <h3>Tingkat Kemiskinan Sep 2024</h3>
-        <div class="stat-value" id="statKemiskinan">8,57%</div>
-        <div class="stat-note">24,06 juta jiwa (BPS)</div>
-      </div>
-      <div class="card">
-        <h3>Indeks Pembangunan Manusia</h3>
-        <div class="stat-value" id="statIpm">74,20</div>
-        <div class="stat-note">Tahun 2024 (BPS)</div>
-      </div>
-    </div>
+    </section>
 
-    <div class="chart-container">
-      <h3>Tren Pertumbuhan PDB Indonesia (% yoy)</h3>
-      <div id="chartPdbContainer"></div>
-    </div>
+    <section class="chart-container">
+      <h3>Pertumbuhan Ekonomi 2019–2024</h3>
+      <p>Perkembangan produk domestik bruto (PDB) riil Indonesia secara tahunan (% yoy).</p>
+      <div id="grafikPdb"></div>
+      <div class="chip">BPS · 2019–2024</div>
+    </section>
 
-    <div class="chart-container">
-      <h3>Tren Inflasi Desember (% yoy)</h3>
-      <div id="chartInflasiContainer"></div>
-    </div>
+    <section>
+      <h2>Jelajahi NusaStat</h2>
+      <div class="link-grid">
+        <a href="penduduk.html" class="link-card">
+          <div>
+            <h4>Penduduk</h4>
+            <p>Sensus penduduk, proyeksi demografi, dan sebaran populasi provinsi.</p>
+          </div>
+          <span class="chip">Demografi</span>
+        </a>
+        <a href="ekonomi.html" class="link-card">
+          <div>
+            <h4>Ekonomi</h4>
+            <p>Pertumbuhan PDB, inflasi, PDB per kapita, dan indikator makro.</p>
+          </div>
+          <span class="chip">Makroekonomi</span>
+        </a>
+        <a href="sosial.html" class="link-card">
+          <div>
+            <h4>Sosial</h4>
+            <p>Tingkat kemiskinan, pengangguran, IPM, dan rasio ketimpangan Gini.</p>
+          </div>
+          <span class="chip">Kesejahteraan</span>
+        </a>
+        <a href="lab.html" class="link-card">
+          <div>
+            <h4>Lab Eksperimental</h4>
+            <p>Proyeksi wilayah kecil, analisis satelit malam, dan model simulasi.</p>
+          </div>
+          <span class="chip">Eksperimental</span>
+        </a>
+        <a href="metode.html" class="link-card">
+          <div>
+            <h4>Metode & Sumber</h4>
+            <p>Transparansi sumber data, definisi operasional, dan lisensi portal.</p>
+          </div>
+          <span class="chip">Metodologi</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="teaser-band">
+      <h3>Lab Statistik Eksperimental</h3>
+      <p>Eksplorasi modul analitik lanjutan dan pemodelan data alternatif berbasis penginderaan jauh serta estimasi wilayah kecil.</p>
+      <div class="teaser-modules">
+        <span class="lab-badge">Estimasi Kemiskinan Wilayah Kecil</span>
+        <span class="lab-badge">PDB Kilat dari Cahaya Malam</span>
+        <span class="lab-badge">Indeks Mobilitas & Wisata</span>
+        <span class="lab-badge">Inflasi Scanner</span>
+        <span class="lab-badge">Perdagangan Pelabuhan dari Satelit</span>
+      </div>
+      <a href="lab.html" class="btn-primary">Kunjungi Lab Eksperimental &rarr;</a>
+    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 NusaStat — Portal Statistik Nusantara. Data resmi Badan Pusat Statistik (BPS).</p>
-    <p>Dilisensikan di bawah MIT License.</p>
+    <p>Angka headline bersumber dari publikasi Badan Pusat Statistik (BPS). NusaStat adalah portal konsep independen dan bukan situs resmi BPS; angka eksperimental selalu diberi label.</p>
+    <p>&copy; 2026 NusaStat. Dilisensikan di bawah MIT License.</p>
   </footer>
 
   <script src="data-indikator.js"></script>
   <script src="charts.js"></script>
   <script src="nav.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (typeof NUSASTAT_DATA !== 'undefined' && typeof NUSASTAT_CHARTS !== 'undefined') {
-        const pdbData = NUSASTAT_DATA.pertumbuhanPdb.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
-        document.getElementById('chartPdbContainer').innerHTML = NUSASTAT_CHARTS.barChart(pdbData, { width: 800, height: 320 });
-
-        const inflasiData = NUSASTAT_DATA.inflasiDesember.data.map(d => ({ label: String(d.tahun), value: d.nilai }));
-        document.getElementById('chartInflasiContainer').innerHTML = NUSASTAT_CHARTS.lineChart(inflasiData, { width: 800, height: 320 });
-      }
-    });
-  </script>
+  <script src="beranda.js"></script>
 </body>
 </html>

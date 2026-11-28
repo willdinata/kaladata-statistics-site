@@ -24,7 +24,7 @@ function barChart(data, opts = {}) {
 
   const barWidth = Math.max(10, chartW / data.length - 12);
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
   
   // Grid lines & Y-axis labels
   const steps = 4;
@@ -74,7 +74,7 @@ function lineChart(series, opts = {}) {
   const minVal = Math.min(...values, 0);
   const range = maxVal - minVal || 1;
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
 
   // Grid lines
   const steps = 4;
@@ -119,7 +119,7 @@ function hbarChart(data, opts = {}) {
   const maxVal = Math.max(...values, 0);
   const barH = Math.max(12, chartH / data.length - 10);
 
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="nusastat-svg-chart" width="100%" height="100%">`;
 
   data.forEach((d, i) => {
     const val = d.value !== undefined ? d.value : (d.nilai !== undefined ? d.nilai : d.populasi);
